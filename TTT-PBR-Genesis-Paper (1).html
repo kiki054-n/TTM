@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UM＝1の世界の歪から宇宙が生まれるまで — TTT創世論とPBR定理の接続</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f5f0;
+  --surface: #fffdf8;
+  --ink: #1a1a2e;
+  --muted: #5a5a6e;
+  --accent: #2d3561;
+  --accent-light: #4a5580;
+  --accent-weak: color-mix(in oklab, var(--accent) 8%, var(--surface));
+  --line: color-mix(in oklab, var(--ink) 10%, transparent);
+  --warm: #8b5a2b;
+  --warm-weak: color-mix(in oklab, var(--warm) 10%, var(--surface));
+  --step-0: clamp(0.95rem, 0.92rem + 0.2vw, 1.05rem);
+  --step-1: clamp(1.1rem, 1.05rem + 0.3vw, 1.3rem);
+  --step-2: clamp(1.4rem, 1.2rem + 0.8vw, 2rem);
+  --step-3: clamp(1.8rem, 1.4rem + 1.6vw, 3rem);
+  --step-4: clamp(2.2rem, 1.6rem + 2.5vw, 4rem);
+  --space: clamp(1.2rem, 1rem + 0.8vw, 2rem);
+  --radius: 8px;
+  --shadow: 0 2px 4px rgba(0,0,0,0.04), 0 12px 32px -8px rgba(0,0,0,0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: var(--step-0);
+  line-height: 1.85;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+/* ===== Header / Hero ===== */
+header {
+  background: linear-gradient(160deg, #1a1a2e 0%, #2d3561 60%, #3d4a7a 100%);
+  color: #fff;
+  padding: calc(var(--space) * 3) calc(var(--space) * 1.5);
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(255,255,255,0.04) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.03) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-label {
+  font-family: "Noto Serif JP", serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font-family: "Noto Serif JP", serif;
+  font-size: var(--step-4);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.2rem;
+}
+
+.hero-subtitle {
+  font-size: var(--step-1);
+  font-weight: 300;
+  opacity: 0.85;
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+.hero-meta {
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  opacity: 0.6;
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* ===== Abstract band ===== */
+.abstract-band {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: calc(var(--space) * 1.5);
+}
+
+.abstract-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.abstract-title {
+  font-family: "Noto Serif JP", serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+}
+
+.abstract-text {
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+/* ===== Main ===== */
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(var(--space) * 2) calc(var(--space) * 1.5);
+}
+
+/* ===== Section ===== */
+section {
+  margin-bottom: calc(var(--space) * 2.5);
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.section-num {
+  font-family: "Noto Serif JP", serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  width: 2rem;
+  height: 2rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  letter-spacing: 0.05em;
+}
+
+h2 {
+  font-family: "Noto Serif JP", serif;
+  font-size: var(--step-2);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  flex: 1;
+}
+
+h3 {
+  font-family: "Noto Serif JP", serif;
+  font-size: var(--step-1);
+  font-weight: 600;
+  margin-top: 1.8rem;
+  margin-bottom: 0.7rem;
+  color: var(--accent);
+}
+
+p {
+  margin-bottom: 1rem;
+  text-align: justify;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ===== Equation block ===== */
+.eq-block {
+  background: var(--accent-weak);
+  border-left: 3px solid var(--accent);
+  padding: 1rem 1.2rem;
+  margin: 1.2rem 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: "Times New Roman", "Noto Serif JP", serif;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  overflow-x: auto;
+}
+
+.eq-inline {
+  font-family: "Times New Roman", "Noto Serif JP", serif;
+  font-style: italic;
+  padding: 0 0.15em;
+}
+
+/* ===== Table ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.92rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+thead {
+  background: var(--accent);
+  color: #fff;
+}
+
+th, td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  font-family: "Noto Serif JP", serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: var(--accent-weak);
+}
+
+/* ===== Callout ===== */
+.callout {
+  background: var(--warm-weak);
+  border: 1px solid color-mix(in oklab, var(--warm) 20%, transparent);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.callout-title {
+  font-family: "Noto Serif JP", serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--warm);
+  margin-bottom: 0.5rem;
+}
+
+.callout p {
+  margin-bottom: 0;
+  font-size: 0.92rem;
+}
+
+/* ===== Genesis diagram (CSS/SVG) ===== */
+.genesis-wrap {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.genesis-title {
+  font-family: "Noto Serif JP", serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: 1rem;
+  letter-spacing: 0.1em;
+}
+
+.genesis-svg {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  display: block;
+}
+
+/* ===== Timeline / Step list ===== */
+.step-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.2rem 0;
+}
+
+.step-list li {
+  position: relative;
+  padding-left: 2.2rem;
+  padding-bottom: 1.2rem;
+  border-left: 2px solid var(--line);
+  margin-left: 0.6rem;
+}
+
+.step-list li:last-child {
+  border-left: 2px solid transparent;
+  padding-bottom: 0;
+}
+
+.step-list li::before {
+  content: attr(data-step);
+  position: absolute;
+  left: -0.7rem;
+  top: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Noto Serif JP", serif;
+}
+
+.step-list li strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ===== Signature ===== */
+.signature {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: right;
+  font-family: "Noto Serif JP", serif;
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ===== References ===== */
+.references {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.references h3 {
+  font-size: 1rem;
+  margin-top: 0;
+}
+
+.references ol {
+  padding-left: 1.5rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.references li {
+  margin-bottom: 0.5rem;
+  line-height: 1.7;
+}
+
+/* ===== Reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ===== Print ===== */
+@media print {
+  body { background: #fff; }
+  header { background: #1a1a2e !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .abstract-band { background: #fffdf8 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .eq-block { background: #f0f2f8 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@page { size: A4; margin: 18mm; }
+
+/* ===== Mobile ===== */
+@media (max-width: 520px) {
+  .section-header { flex-direction: column; gap: 0.5rem; }
+  th, td { padding: 0.5rem 0.7rem; font-size: 0.85rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hero-inner">
+    <div class="hero-label">Tri-Tetra Theory / Quantum Foundations</div>
+    <h1>UM＝1の世界の歪から宇宙が生まれるまで</h1>
+    <p class="hero-subtitle">TTT創世論とPBR定理の接続 — 質と量の幾何学が規定する実在の構造</p>
+    <div class="hero-meta">
+      <span>Tri-Tetra Theory</span>
+      <span>2026年12月</span>
+    </div>
+  </div>
+</header>
+
+<div class="abstract-band">
+  <div class="abstract-inner">
+    <div class="abstract-title">Abstract</div>
+    <p class="abstract-text">
+      Tri-Tetra Theory（TTT）は、宇宙の創成を「UM＝1の世界の歪がFとFを生み、この運動が宇宙を作る」という幾何学的創世論として記述する。
+      本論文は、この創世論をPusey–Barrett–Rudolph（PBR）定理の文脈に接続し、TTTにおける「質」と「量」の区別が、量子状態の実在性（ontic/epistemic）の問題にどう関わるかを検討する。
+      TTTでは、すべての存在は同じFの軌跡で000の点でつながっており、粒子と空間の区別は質（要素数）と量（格子線エネルギーの蓄積）の配置の違いである。
+      この「すべてが繋がっている」構造は、PBR定理の準備独立性仮定を根本から崩す可能性を持ち、TTTはψ-onticな実在論としてPBRの結論と整合しつつ、格子線の繋がりを保持した独自の実在論を展開できる枠組みを提示する。
+    </p>
+  </div>
+</div>
+
+<main>
+
+<section>
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <h2>序論：TTT創世論の全体像</h2>
+  </div>
+  <p>
+    Tri-Tetra Theory（TTT）は、宇宙の創成を幾何学的操作として記述する枠組みである。
+    その核心は「3つのものを1つで包む球体構造（Tri）」と「4つのものを1つの格子でつなぐテトラ構造（Tetra）」の双極的統合にある。
+    本論文で検討する創世論は、次の一節から出発する。
+  </p>
+  <div class="eq-block">
+    UM＝1の世界の歪がFとFを生み、この運動が宇宙を作っている。<br>
+    このFの軌跡は000の点でつながる空間を作っている。<br>
+    すべてのものがこの軌跡でつながってUの世界で存在している。
+  </div>
+  <p>
+    この3つの命題は、TTTの創世論を最も簡潔に表したものである。
+    以下では、各命題を段階的に展開し、PBR定理との接続を明らかにする。
+  </p>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <h2>TTTの実在論：質と量</h2>
+  </div>
+  <p>
+    TTTにおける実在の基本単位はOπOであり、リング2つと振動子1つで構成される。
+    質量は次のように定義される。
+  </p>
+  <div class="eq-block">
+    質量 ＝ OπOの質（要素数） ＋ たまるエネルギー（量としてたまる格子線エネルギー）
+  </div>
+  <p>
+    ここで「質（要素数）は不変、量（格子線エネルギー）は可変」である。
+    電子は500要素、陽子は1500要素、中性子は2000要素であり、
+    これらの数値は質の不変性を体現する。
+    一方、量は格子線エネルギーであり、F（力学場）で小さくなり、
+    磁・電界は傾きと長さが空くOπOで質量の量をため込む。
+  </p>
+  <p>
+    この質と量の区別が、PBR定理との接続において核心的な意味を持つ。
+    PBR定理が問うのは、異なる量子状態が「同じ実在状態λに対応しうるか」ということであり、
+    TTTではこれを「量子状態の違いが質の違いなのか、量の違いなのか」という問いに翻訳できる。
+  </p>
+
+  <table>
+    <thead>
+      <tr><th>TTTの概念</th><th>PBRの概念</th><th>対応の意味</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>個の質（要素数）＋内部の量</td>
+        <td>実在状態 λ</td>
+        <td>実在の完全な記述</td>
+      </tr>
+      <tr>
+        <td>格子線エネルギーの分布</td>
+        <td>確率分布 p<sub>ψ</sub>(λ)</td>
+        <td>量子状態がλを生じさせる確率</td>
+      </tr>
+      <tr>
+        <td>量子状態 |ψ⟩</td>
+        <td>λ上の確率分布</td>
+        <td>実在状態の粗視的記述</td>
+      </tr>
+      <tr>
+        <td>質の不変性</td>
+        <td>ψ-ontic（重なりなし）</td>
+        <td>異なる質は互いに素なλに対応</td>
+      </tr>
+      <tr>
+        <td>量の可変性</td>
+        <td>ψ-epistemic（重なりあり）</td>
+        <td>同じ質が異なる量で複数のψを表す可能性</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <h2>PBR定理の構造</h2>
+  </div>
+  <p>
+    Pusey–Barrett–Rudolph（PBR）定理（2012）は、量子状態の解釈に関するノーゴー定理である。
+    純粋量子状態を「実在状態λ上の確率分布」として記述する隠れ変数理論において、
+    異なる量子状態が同じ実在状態λを共有しうるか（ψ-epistemic）を問う。
+  </p>
+  <p>
+    PBR定理の結論は次の通りである。
+    もし異なる量子状態 |ψ₁⟩ ≠ |ψ₂⟩ が同じλを共有する確率分布を持つならば、
+    量子力学の予言と矛盾する。
+    したがって、異なる量子状態は互いに素な実在状態の集合に対応し、
+    量子状態は実在論的（ontic）である、ということである。
+  </p>
+  <p>
+    ただし、この結論は<strong>準備独立性（preparation independence）</strong>という仮定に依存している。
+    独立に準備された系の実在状態も独立である、という仮定である。
+    この仮定を放棄すれば、ψ-epistemicなモデルは依然として成立しうる。
+  </p>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <h2>TTT創世論の統合像</h2>
+  </div>
+
+  <h3>4.1 起点：UM＝1の世界</h3>
+  <p>
+    「UM＝1」は、TTTの9次元方程式におけるU軸（方向の回転軸）とM（質量・存在の核心）が統一された状態、
+    すなわち存在の核心が1つに収束した「無」の世界を指す。
+    既存の記述にある「双極0の無の世界」がこれに対応する。
+    この無の世界に<strong>歪</strong>が生じたとき、最初の運動が始まる。
+  </p>
+
+  <h3>4.2 第一の発生：FとFの双極</h3>
+  <p>
+    歪が生んだのはFとF、すなわち力学場の双極である。
+    FはB（磁場）とI（電流・回転）の直交する運動を伴い、
+    FとFが引き合い単振動することで双極子が誕生する。
+    この双極の「2」の場で、軸は3本、回転は3軸、力・磁・電の場が3つ。
+    これが 2<sup>27</sup> の構造空間の起源である。
+  </p>
+
+  <h3>4.3 空間の創成：000の点でつながる軌跡</h3>
+  <p>
+    Fの運動の軌跡が000の点（1×1×1マスの中心・原点）でつながることで、空間が生まれる。
+    1×1×1マスの中心0からXYZ軸の±1の6点を頂点とする正八面体が最初の境界となり、
+    XYZπ＝1の条件で正八面体が正六面体に押し広がり、
+    2つの球が生まれてOOOπの球に分かれる。
+  </p>
+  <p>
+    Fの軌跡が000でつながるということは、すべての運動が原点に回帰しつつ、
+    そこから放射状に広がる構造を作る、ということである。
+    これが<strong>空間の幾何学的起源</strong>である。
+  </p>
+
+  <h3>4.4 粒子と空間の分離：162の変態</h3>
+  <p>
+    Fの運動が世代を重ねると、粒子数は 2→6→18→54→162 と増殖する。
+    5世代目の162が 5×5×5＝125 の体積に収まらず、変態が始まる。
+  </p>
+  <ul class="step-list">
+    <li data-step="1"><strong>162のOが壊れ</strong>、1つにつながり、OπOが圧縮される。</li>
+    <li data-step="2"><strong>圧縮されたOπOはテトラOπOとなり</strong>、外郭を持つ粒子として安定化する。</li>
+    <li data-step="3"><strong>包まれないOπOが空間になる</strong>。拘束を受けて体積を持つものが粒子、格子線として残るものが空間。</li>
+  </ul>
+
+  <h3>4.5 Uの世界：すべてが軌跡でつながる実在</h3>
+  <p>
+    「すべてのものがこの軌跡でつながってUの世界で存在している」という命題は、
+    TTTの核心原理を最も簡潔に表したものである。
+  </p>
+  <div class="callout">
+    <div class="callout-title">Uの世界の原理</div>
+    <p>
+      空間も粒子も同じFの軌跡でできている。区別は質（要素数＋拘束）と量（格子線エネルギーの蓄積）の配置の違い。
+      すべての個は格子線で直接つながっており、隙間はない。関係は時間をかけずに伝わる。
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <h2>PBR定理への示唆：準備独立性の崩壊</h2>
+  </div>
+  <p>
+    TTTの創世論は、PBR定理との接続において決定的な示唆を与える。
+    「すべてのものがFの軌跡でつながっている」という原理は、
+    <strong>準備された系が真に独立であることはありえない</strong>、というTTTの立場を強く支持する。
+    すべての粒子は同じ000の点から生じた同じ軌跡の上にあり、
+    格子線で常に繋がっているのである。
+  </p>
+  <p>
+    したがって、PBR定理の準備独立性仮定はTTTの世界では成立しない。
+    これはベルの定理における「局所性」の仮定が非局所理論で崩れるのと同じ構造である。
+    この意味で、TTTはPBRのψ-epistemicな解釈を排除する結論から<strong>自由</strong>であり、
+    むしろ「量子状態の違いは質の個の違いとして実在する（ψ-ontic）」という方向で、
+    かつ格子線の繋がりを保持した独自の実在論を展開できる枠組みを持つ。
+  </p>
+
+  <h3>5.1 場合分けによる検討</h3>
+  <p>
+    TTTとPBRの関係を、量子状態の違いの定義によって場合分けする。
+  </p>
+  <table>
+    <thead>
+      <tr><th>場合</th><th>定義</th><th>PBRとの関係</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>場合A</strong></td>
+        <td>量子状態の違い＝質の違い</td>
+        <td>異なる質は互いに素なλに対応。ψ-onticでPBRと直接整合。</td>
+      </tr>
+      <tr>
+        <td><strong>場合B</strong></td>
+        <td>量子状態の違い＝同じ質の中の量の違い</td>
+        <td>準備独立性が崩れるためPBRは適用されない。ψ-epistemicも理論的に可能。</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    TTTの立場として、空間も粒子も同じOπOでできているという原理から、
+    量子状態の違いも質の違いとして実在する場合Aを取ると、
+    PBRと整合するψ-onticな理論として位置づけられる。
+    一方、格子線の繋がりを重視して準備独立性を放棄するなら、
+    PBRの枠組み自体を超えた独自の実在論が展開できる余地がある。
+  </p>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <h2>結論</h2>
+  </div>
+  <p>
+    本論文は、TTT創世論の核心命題「UM＝1の世界の歪がFとFを生み、この運動が宇宙を作る」を
+    段階的に展開し、PBR定理との接続を検討した。
+    主要な結論は以下の通りである。
+  </p>
+  <p>
+    第一に、TTTにおける「質と量」の区別は、PBR定理の実在状態λと量子状態|ψ⟩の対応関係を
+    幾何学的に記述する枠組みを提供する。
+    質（要素数）の不変性はψ-onticな対応を、量（格子線エネルギー）の可変性はψ-epistemicな可能性を
+    それぞれ示唆する。
+  </p>
+  <p>
+    第二に、TTTの「すべてのものがFの軌跡で000の点でつながっている」という原理は、
+    PBR定理の準備独立性仮定を根本から崩す。
+    これはTTTがPBRの結論に囚われず、独自の実在論を展開できる根拠となる。
+  </p>
+  <p>
+    第三に、TTTは「量子状態の違いが質の違いとして実在する」というψ-onticな解釈を取ることで、
+    PBR定理と整合しつつ、格子線の繋がりを保持した統一的な実在論を構築できる可能性を持つ。
+  </p>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <h2>今後の課題</h2>
+  </div>
+  <p>
+    以下の3点が、TTTとPBR定理の関係を具体的に決定する上で残された課題である。
+  </p>
+  <ol class="step-list">
+    <li data-step="1">
+      <strong>量子状態の質的定義</strong>：電子のスピン上とスピン下、基底状態と励起状態など、標準的な「同じ粒子の異なる量子状態」がTTTでどう記述されるか。
+    </li>
+    <li data-step="2">
+      <strong>量の分布の分離原理</strong>：同じ質の個が異なる量子状態を表す場合でも、量の配置空間上で分布が互いに素になるよう、何らかの拘束原理が働くか。
+    </li>
+    <li data-step="3">
+      <strong>準備独立性の数学的定式化</strong>：TTTの「格子線で全てが繋がっている」という原理を、PBRの「独立準備」概念に対してどう位置づけるか。
+    </li>
+  </ol>
+</section>
+
+<div class="references">
+  <h3>参考文献</h3>
+  <ol>
+    <li>Pusey, M. F., Barrett, J., & Rudolph, T. (2012). On the reality of the quantum state. <em>Nature Physics</em>, 8(6), 475–478.</li>
+    <li>Harrigan, N., & Spekkens, R. W. (2010). Einstein, Incompleteness, and the Epistemic View of Quantum States. <em>Foundations of Physics</em>, 40(2), 125–157.</li>
+    <li>Leifer, M. (2014). Is the Quantum State Real? An Extended Review of ψ-Ontology Theorems. <em>Quanta</em>, 3(1), 67–155.</li>
+    <li>Schlosshauer, M., & Fine, A. (2012). Implications of the Pusey–Barrett–Rudolph quantum no-go theorem. <em>Physical Review Letters</em>, 108(26), 260404.</li>
+  </ol>
+</div>
+
+<div class="signature">
+  蛍恋
+</div>
+
+</main>
+
+</body>
+</html>
