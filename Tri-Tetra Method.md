@@ -1,5 +1,8 @@
 # Tri-Tetra Method (TTM)
 ### Qualitative-Quantitative Disentanglement & Tetrahedral Equilibrium Framework
+
+> **2026-12-14 追記：** この文書の一部（「質」の定義、125×4ⁿ表の読み、ΣF＝0 の論証、用語）には改訂記録があります。本文は当時のまま残しています。→ [改訂記録](docs/00_revision_notes.md)
+
 > **「量」で押し潰すな、「質（幾何学）」で力を解放せよ。**  
 > A fundamental meta-methodology for physics, complex systems, materials design, and cognitive integration.
 
@@ -33,6 +36,7 @@
 
 あらゆる課題・系（物理モデル、組織構造、アルゴリズム設計）に対して以下の4フェーズを適用します。
 
+```text
 [Phase 1] 質の抽出 (Extract Qualia)
 │  数値を排除し、対象を包んでいる境界・空間トポロジーをスケッチする
 ▼
@@ -44,6 +48,7 @@
 ▼
 [Phase 4] ベクトルの相殺と解放 (Equilibrium & Mass Defect)
 ΣF = 0 を達成し、余剰な拘束エネルギーを解放（質量欠損）させる
+```
 
 
 ### ワークシート・テンプレート
@@ -86,3 +91,4 @@
 │   └── ttm_worksheet.md          # 思考・問題解決用ワークシート（Markdown版）
 ├── LICENSE                       # MIT License
 └── README.md
+```
