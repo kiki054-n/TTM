@@ -63,3 +63,8 @@
 ## 4. 改訂の扱い (Revision Policy)
 
 理論の記述を改めるときは本文を書き直さず、新しい記述と「なぜ改めるか」を [docs/00_revision_notes.md](docs/00_revision_notes.md) に追記して残します。正解・不正解・わからないの「わからない」も、そのまま記録します。
+
+
+## 宇宙創成論
+
+[宇宙創成論の初稿と数理補章](docs/cosmogenesis_UM_OOpiO_tetra_2026-12-18.md)では、UM 境界、OOπO の励起、テトラ OπO による拘束を仮説として整理する。第15節は四面体の幾何と27成分の条件付き計数を扱う。検討の経緯は [改訂記録](docs/00_revision_notes.md) に残す。
